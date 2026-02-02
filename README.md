@@ -24,9 +24,9 @@ It is recommended to use **Python 3.11 or later**. Based on our experience, the 
 
 `processed_data`: Processed data used in the journal and Yelp restaurant recommendation simulations.
 
-`Paper_Outcomes`: Outcomes used to produce the figures reported in the paper. **(under construction)**
+`Paper_Outcomes`: Outcomes used to produce the figures reported in the paper.
 
-`Plotting`: This folder contains scripts for generating figures from saved experimental results after the experiments have been run.  **(under construction)**
+`Plotting`: This folder contains scripts for generating figures from saved experimental results after the experiments have been run.
 
 
 
