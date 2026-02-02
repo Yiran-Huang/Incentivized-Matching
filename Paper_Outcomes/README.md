@@ -1,1 +1,3 @@
-
+- The outcomes of the paper have been plotted into figures in `get_plot.ipynb`.
+- If you want to regenerate the figures, please first install the required dependency `pip install -r extra_requirements.txt`. This will install `seaborn==0.13.2`.
+- After installation, execute each cell in `get_plot.ipynb` to generate the figures for each simulation.
