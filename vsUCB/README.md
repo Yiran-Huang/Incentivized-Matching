@@ -1,6 +1,6 @@
 - `main0.py`: Generates results for the simplified restaurant recommendation example (**Figure 1**).
 - `IUCBvsUCB.py`: Generates the comparison between UCB and I-UCB (**Figure EC.2**).
-- `IUCBvsUCB_quantile.py`: Generates the quantile-based comparison between UCB and I-UCB (**Figure EC.3 **)
+- `IUCBvsUCB_quantile.py`: Generates the quantile-based comparison between UCB and I-UCB (**Figure EC.3**)
 
 To view the figures, first run the scripts and wait for the outcomes to be automatically saved. Then enter the `plots` folder in the root directory and run `generate_figures`.
 
