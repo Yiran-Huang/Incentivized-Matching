@@ -24,6 +24,9 @@ def batched_rowwise_topk_slow(a: torch.Tensor, k_vec: torch.Tensor):
 def batched_rowwise_topk(a: torch.Tensor, k_vec: torch.Tensor):
     n, m = a.shape
     kmax = k_vec.max().item()
+
+    kmax = min(kmax, m)
+
     topk_values, topk_indices = torch.topk(a, kmax, dim=1, largest=True, sorted=False)
     col_idx = torch.arange(kmax, device=a.device).unsqueeze(0)
     k_mask = col_idx < (torch.ones(len(k_vec), dtype=torch.int64) * k_vec).unsqueeze(1)
@@ -32,7 +35,6 @@ def batched_rowwise_topk(a: torch.Tensor, k_vec: torch.Tensor):
     topk_indices[topk_values == float('-inf')] = -1
 
     return topk_values, topk_indices
-
 
 def DA_algorithm(Value1, Value2, quota1=None, quota2=None, propose=1, break_tie_value=1e-5):
     Value1 = Value1.float().cpu().clone()
@@ -64,6 +66,10 @@ def DA_algorithm(Value1, Value2, quota1=None, quota2=None, propose=1, break_tie_
             propose_to_i = torch.nonzero(torch.any(torch.eq(Value1_propose, i), dim=1)).squeeze(1)
             if len(propose_to_i) > 0:
                 accept_by_i = propose_to_i[torch.topk(Value2[i, propose_to_i], min(len(propose_to_i), quota2[i]))[1]]
+
+                #reject if unacceptable.
+                accept_by_i = accept_by_i[Value2[i, accept_by_i] != -float('inf')]
+
                 accept_matrix[accept_by_i, i] = True
                 reject_by_i = list(set(propose_to_i.numpy()) - set(accept_by_i.numpy()))
                 Value1[reject_by_i, i] = -float('inf')
