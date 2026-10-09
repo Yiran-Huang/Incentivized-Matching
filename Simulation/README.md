@@ -1,5 +1,6 @@
-- `main0.py`: Simulation of the more vulnerable trust case (**Figure 6**). The running time may be long.
-- `main1.py`: Simulation of the less vulnerable trust case (**Figure 5**). The running time may be long.
+- `main0.py`: Simulation of the more vulnerable trust case. The running time may be long.
+- `main1.py`: Simulation of the less vulnerable trust case. The running time may be long.
 
 To view the figures, first run the scripts and wait for the outcomes to be automatically saved. Then enter the `plots` folder in the root directory and run `generate_figures`.
 
+Both the number of arms $N$ and the dimension $d$ of covariate $x$ are set to $6$. Each arm has a fixed quota of 5 per time period. Covariates $x_{j}(t)$ are independently and identically sampled from the uniform distribution $U([0,2]^d)$ over agents $j$ and time $t$. The individual score $`g_{ji}^*`$ is independently sampled from a standard normal distribution. After joining the platform, agent $j$ participates independently in each period with probability $p_j$, where $p_j$ is sampled from $\mathrm{Unif}[0.15,0.25]$. For all $i=1,\dots,N$, the parameters $`\beta^*_i`$ and $`\gamma^*`$ are set to $\mathbf{1}_d$, and $`\gamma_0^*`$ is set to -0.5. $b_j(t)$ is sampled from a standard normal distribution. The preference value $v_{ij}(t)$ of arm $i$ for agent $j$ at time $t$ is then sampled from a normal distribution with mean $b_j(t)$ and standard deviation 0.1. The matching process is simulated over 150 time periods. Initially, 100 agents join the platform. Before each simulation run, the joining times of the remaining 50 agents are sampled independently and uniformly over the simulation horizon. Within each run, the resulting joining schedule is shared across all methods.
