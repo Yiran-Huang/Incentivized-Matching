@@ -222,38 +222,6 @@ def plot_coldstart(outall, methodnameall, testloc=None, oracleloc=-2, smooth=2, 
     plt.xticks(ticks=[0, 1, 2], labels=methodnameall[:3])
     plt.ylabel(r"$R/T$")
 
-
-# Nonlinear
-import pickle
-import torch
-import matplotlib.pyplot as plt
-from scipy.stats import ttest_rel, ttest_ind
-import numpy as np
-
-
-def bootstrap_mean_curve_CI(Y, B=1000, alpha=0.05):
-    N, T = Y.shape
-    mean_curve = Y.mean(dim=0)
-    std_curve = Y.std(dim=0, unbiased=True) / torch.sqrt(torch.tensor(N, dtype=Y.dtype))
-
-    indices = torch.randint(0, N, (B, N))
-    Yb = Y[indices]
-
-    mean_b = Yb.mean(dim=1)
-    std_b = Yb.std(dim=1, unbiased=True) / torch.sqrt(torch.tensor(N, dtype=Y.dtype)) + 1e-5
-
-    z_b = (mean_b - mean_curve) / std_b
-
-    max_abs_z = z_b.abs().max(dim=1).values
-
-    c_alpha = torch.quantile(max_abs_z, 1 - alpha)
-
-    lower = mean_curve - c_alpha * std_curve
-    upper = mean_curve + c_alpha * std_curve
-
-    return lower, upper
-
-
 def get_plot_nonlinear(outall, methodnameall, testloc=None, oracleloc=-2, paroracleloc=-1, smooth=2, meanprint=False,
              coloruse=None, linestyleuse=None):
     T = len(outall[0][0][0]) - 1
@@ -304,14 +272,6 @@ def get_plot_nonlinear(outall, methodnameall, testloc=None, oracleloc=-2, parora
         plt.legend(fontsize=10, loc='upper left')
         plt.ylim(0, None)
         plt.grid(True)
-
-
-import pickle
-import torch
-import matplotlib.pyplot as plt
-from scipy.stats import ttest_rel, ttest_ind
-import numpy as np
-
 
 def trjectory(outall, methodnameall, oracleloc=-2, smooth=2, titlename="", criuse=[3, 2],
              coloruse=None, linestyleuse=None, reward_use_regret=False, needylab=False):
