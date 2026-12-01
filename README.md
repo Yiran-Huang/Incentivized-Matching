@@ -14,17 +14,17 @@ It is recommended to use **Python 3.11 or later**. Based on our experience, the 
 
 `vsUCB`: Comparing the performance of the Upper Confidence Bound (UCB) algorithm and the proposed Incentive-aware UCB (I-UCB) algorithm. The results correspond to **Subsection 6.1** and **Subsection EC.3.1**.
 
-`Simulation`: Ablation of components of I-UCB. The results correspond to **Subsection 6.2**.
+`Simulation`: Ablation of components of I-UCB. The results correspond to **Subsection S3.2**.
 
-`Journal`: Simulation on journal recommendation. The results correspond to **Subsection 7.1**.
+`Journal`: Simulation on journal recommendation. The results correspond to **Subsection 6.2**.
 
-`Yelp`: Simulation on Yelp restaurant recommendation. The results correspond to **Subsection 7.2**.
+`Yelp`: Simulation on Yelp restaurant recommendation. The results correspond to **Subsection 6.1**.
 
-`Cold_Start`: Simulation on Cold-start Problem. The results correspond to **Theorem 4** and **Subsection EC.3.4**.
+`Cold_Start`: Simulation on Cold-start Problem. The results correspond to **Theorem 4** and **Subsection S3.5**.
 
-`non_linear`: Simulation under model misspecification. The results correspond to **Subsection EC.3.2**.
+`non_linear`: Simulation under model misspecification. The results correspond to **Subsection S3.3**.
 
-`Quota_sensitivity`: Simulation regarding quota sensitivity. The results correspond to **Subsection EC.3.3**.
+`Quota_sensitivity`: Simulation regarding quota sensitivity. The results correspond to **Subsection S3.4**.
 
 `processed_data`: Processed data used in the journal and Yelp restaurant recommendation simulations.
 
