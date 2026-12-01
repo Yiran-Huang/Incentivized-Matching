@@ -12,7 +12,7 @@ It is recommended to use **Python 3.11 or later**. Based on our experience, the 
 
 ## Folder Structure
 
-`vsUCB`: Comparing the performance of the Upper Confidence Bound (UCB) algorithm and the proposed Incentive-aware UCB (I-UCB) algorithm. The results correspond to **Subsection 6.1** and **Subsection EC.3.1**.
+`vsUCB`: Comparing the performance of the Upper Confidence Bound (UCB) algorithm and the proposed Incentive-aware UCB (I-UCB) algorithm. The results correspond to **Subsection S3.1**.
 
 `Simulation`: Ablation of components of I-UCB. The results correspond to **Subsection S3.2**.
 
