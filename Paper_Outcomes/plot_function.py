@@ -26,7 +26,7 @@ def bootstrap_mean_curve_CI(Y, B=1000, alpha=0.05):
 
 
 def get_plot(outall, methodnameall,paroracleloc=-1, oracleloc=-2, coloruse=None, linestyleuse=None, need_std=True,
-             criuse=[1, 2], method_plot=None, need_regret=True):
+             criuse=[1, 2], method_plot=None, need_regret=True,outall2 = None,methodnameall2=None):
     if np.isscalar(need_regret):
         need_regret = [need_regret]
     if len(need_regret) == 1:
@@ -38,12 +38,18 @@ def get_plot(outall, methodnameall,paroracleloc=-1, oracleloc=-2, coloruse=None,
         for methodind in range(len(outall[0])):
             for criind in range(4):
                 ll[loopind, methodind, :, criind] = outall[loopind][methodind][criind].float().clone()
+    if outall2 is not None:
+        ll2 = torch.zeros(len(outall2),len(outall2[0]),T+1,4)
+        for loopind in range(len(outall2)):
+            for methodind in range(len(outall2[0])):
+                for criind in range(4):
+                    ll2[loopind,methodind,:,criind ] = outall2[loopind][methodind][criind].float().clone()
     crinames = ["Average Trust", "Pull",
                 "Reward", "Active Agents"]
 
     if coloruse is None:
         if (len(outall[0]) == 6 and (any(need_regret))) or (len(outall[0]) < 6):
-            coloruse = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd']
+            coloruse = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd','#17becf', '#8c564b', '#333333']
         else:
             coloruse = ['#1b9e77', '#d95f02', '#7570b3', '#e7298a', '#66a61e',
                         '#e6ab02', '#a6761d', '#666666', '#1f78b4']
@@ -84,6 +90,31 @@ def get_plot(outall, methodnameall,paroracleloc=-1, oracleloc=-2, coloruse=None,
                 count0 += 1
 
                 plt.xlabel("Time", fontsize=14)
+        if outall2 is not None:
+            for methodind in range(len(outall2[0])):
+                flag1 = (methodind != oracleloc) and ((methodind - len(outall2[0])) != oracleloc) and (
+                        methodind != paroracleloc) and ((methodind - len(outall2[0])) != paroracleloc)
+                flag = ((flag1) or (not any(need_regret)))
+                if flag:
+                    start = 0 if criind in [0, 3] else 1
+                    if need_regret[plotcount - 1]:
+                        pltvalue = ll2[:, oracleloc, start:, criind] - ll2[:, methodind, start:, criind]
+                    else:
+                        pltvalue = ll2[:, methodind, start:, criind]
+                    if criind in [1, 2]:
+                        pltvalue = torch.cumsum(pltvalue, dim=1)
+
+                    mvalue = pltvalue.mean(dim=0)
+                    if need_std:
+                        lvalue, uvalue = bootstrap_mean_curve_CI(pltvalue.clone(), B=1000, alpha=0.05)
+
+                    xvalue = torch.arange(pltvalue.shape[1]) + start
+                    plt.plot(xvalue, mvalue,
+                             color=coloruse[count0], linestyle=linestyleuse[count0],
+                             label=methodnameall2[methodind], linewidth=3)
+                    if need_std:
+                        plt.fill_between(xvalue, lvalue, uvalue, color=coloruse[count0], alpha=0.3)
+                    count0 += 1
         if need_regret[plotcount - 1]:
             temp = " Regret"
         else:
