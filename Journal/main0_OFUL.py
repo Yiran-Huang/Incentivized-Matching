@@ -118,7 +118,7 @@ def get_compare(T, d, N, M, true_beta, true_gamma, true_const, x_all, G_all, pro
     if method_use=="OFUL":
         parameter_norm_boundnow = 10 * ((true_beta ** 2).sum() + (G_all ** 2).sum()) ** 0.5
         get_pred = partial(get_predict_bound_oful,
-                           noise_scale_bound=1.,
+                           noise_scale_bound=sigma.max(),
                            parameter_norm_bound=parameter_norm_boundnow,
                            regularization_strength=1.0)
         method_use = partial(contextual_bandit,
